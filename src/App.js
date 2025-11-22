@@ -1,25 +1,23 @@
-import logo from './logo.svg';
-import './App.css';
-
-function App() {
+import React, { useState, useEffect } from "react";
+import "./App.css";
+function TituloDinamico() {
+  const [titulo, setTitulo] = useState("");
+  // Atualiza o título da página sempre que o estado 'titulo' muda
+  useEffect(() => {
+    document.title = titulo === "" ? "Título Dinâmico" : titulo;
+  }, [titulo]); // Dependência: 'titulo'
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div style={{ textAlign: "center", marginTop: 50, padding: "20px" }}>
+      <h1>Título Dinâmico</h1>
+      <input
+        type="text"
+        placeholder="Digite algo..."
+        value={titulo}
+        onChange={(e) => setTitulo(e.target.value)}
+        style={{ padding: 8, width: "100%", maxWidth: 300, marginBottom: 20 }}
+      />
+      <p>Texto digitado: {titulo || "Nenhum texto digitado ainda."}</p>
     </div>
   );
 }
-
-export default App;
+export default TituloDinamico;
